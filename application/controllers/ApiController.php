@@ -5,9 +5,13 @@ class ApiController extends CI_Controller {
 
 	public function __construct(){
 		parent::__construct();
+		// error_reporting(E_ALL);
+		// ini_set('display_errors', 1);
 	}
 
 	public function SignUp(){
+	    // error_reporting(E_ALL);
+		// ini_set('display_errors', 1);
 		$fname 		= trim($this->input->post('fname'));
 		$lname		= trim($this->input->post('lname'));
 		$email		= trim($this->input->post('email'));
@@ -41,6 +45,37 @@ class ApiController extends CI_Controller {
 					$this->input->set_cookie('user_data', json_encode($cookie_data), time() + (86400 * 5)); // Cookie for 5 days
 					$this->session->set_userdata('user_data', $user_data);
 
+    				$message = '<!DOCTYPE html>
+                                <html>
+                                <head>
+                                    <meta charset="UTF-8">
+                                    <title>Welcome Back to ASG</title>
+                                </head>
+                                <body style="font-family: Arial, sans-serif; color: #333333; margin: 0; padding: 0; background-color: #f9f9f9;">
+                                    <div class="email-container" style="width: 100%; max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+                                        <div class="header" style="text-align: center; font-size: 24px; color: #4CAF50;">
+                                            Welcome to ASG Event & Ledger Management Panel
+                                        </div>
+                                        <div class="content" style="font-size: 16px; line-height: 1.6; color: #333333;">
+                                            <p>Hi there,</p>
+                                            <p>Welcome to the ASG Event & Ledger Management Panel! We are thrilled to have you on board.</p>
+                                            <p>Now you can easily manage your events, keep track of ledgers, and access all the tools you need to stay organized.</p>
+                                            <p>We are available on mobile app : <a href="'.base_url('asg-app.apk').'" download>Download Now</a></p>
+                                            <p>If you have any questions or need assistance, feel free to reach out to our support team. We are here to help!</p>
+                                        </div>
+                                        <div class="footer" style="text-align: center; font-size: 14px; color: #888888; padding-top: 20px;">
+                                            <p>Thank you for choosing ASG!</p>
+                                            <p>&copy; 2024 ASG Event & Ledger Management</p>
+                                        </div>
+                                    </div>
+                                </body>
+                                </html>';
+    				$this->email->from('info@aniketgolhar.in', 'ASG Notification');
+    				$this->email->to($email); 
+    				$this->email->subject('Welcome to ASG');
+    				$this->email->message($message);
+    				$this->email->send();
+				
 					$array = array(
 						'status' => '1',
 						'message' => 'Registration Successful'
@@ -68,6 +103,8 @@ class ApiController extends CI_Controller {
 	}
 
 	public function LoginUser(){
+	    // error_reporting(E_ALL);
+		// ini_set('display_errors', 1);
 		$email = $this->input->post('email');
 		$password = $this->input->post('password');
 

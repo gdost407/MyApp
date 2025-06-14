@@ -11,19 +11,41 @@ class Dashboard extends CI_Controller {
 		$current_date = date("Y-m-d");
 		$user_id 	= $this->session->userdata('user_data')->id;
 
-		$query = "SELECT * FROM `calendar` WHERE `user_id` IN ('$user_id', 1) AND (
-			(
-				(
-					(
-						MONTH(`date`) >= MONTH('$current_date') AND DAY(`date`) >= DAY('$current_date')
-					) 
-					OR
-					(
-						MONTH(`date`) > MONTH('$current_date')
-					)
-				) AND `type` IN ('Birthday', 'Anniversary', 'Event', 'ToDo')
-			)
-		) ORDER BY MONTH(`date`), DAY(`date`) LIMIT 7";
+		$query = "
+                SELECT * 
+                FROM `calendar` 
+                WHERE `user_id` IN ('$user_id', 1) 
+                AND (
+                    -- Handling Yearly Recurrence for Birthday and Anniversary
+                    (
+                        `type` IN ('Birthday', 'Anniversary') 
+                        AND (
+                            MONTH(`date`) > MONTH('$current_date') 
+                            OR (MONTH(`date`) = MONTH('$current_date') AND DAY(`date`) >= DAY('$current_date'))
+                        )
+                    )
+                    OR
+                    -- Handling Once, Daily, Monthly, and Yearly for Event and ToDo
+                    (
+                        `type` IN ('Event', 'ToDo') 
+                        AND (
+                            `repeat_this` = 'Once' AND `date` >= '$current_date'
+                            OR `repeat_this` = 'Daily'
+                            OR (`repeat_this` = 'Monthly' AND DAY(`date`) >= DAY('$current_date'))
+                            OR (
+                                `repeat_this` = 'Yearly' 
+                                AND (
+                                    MONTH(`date`) > MONTH('$current_date') 
+                                    OR (MONTH(`date`) = MONTH('$current_date') AND DAY(`date`) >= DAY('$current_date'))
+                                )
+                            )
+                        )
+                    )
+                ) 
+                ORDER BY MONTH(`date`), DAY(`date`) 
+                LIMIT 7
+            ";
+
 			  
 		$result = $this->db->query($query);
 		$upcoming_events = $result->result();
@@ -53,12 +75,12 @@ class Dashboard extends CI_Controller {
 		$data['month_events'] = $result->result();
 
 		// ========== month expense calculation ============
-		$ex_where = array('user_id'=> $user_id, 'MONTH(date)' => date('m'), 'perticular_type !=' => 'Bank');
+		$ex_where = array('user_id'=> $user_id, 'MONTH(date)' => date('m'), 'YEAR(date)' => date('Y'), 'perticular_type !=' => 'Bank');
 		$month_ex = $this->api_model->SelectField('wallet', $ex_where, "SUM(CASE WHEN type = 'Debit' THEN amount ELSE 0 END) AS total_debit")->row();
 		$data['expence_month_debit'] = $month_ex->total_debit;
 		// ========== credit debit calculation ============
-		$month_where = array('user_id'=> $user_id, 'MONTH(date)' => date('m'));
-		$year_where = array('user_id'=> $user_id, 'YEAR(date)' => date('Y'));
+		$month_where = array('user_id'=> $user_id, 'MONTH(date)' => date('m'), 'YEAR(date)' => date('Y'), 'perticular_type !=' => 'Bank');
+		$year_where = array('user_id'=> $user_id, 'YEAR(date)' => date('Y'), 'perticular_type !=' => 'Bank');
 		$month_cq = $this->api_model->SelectField('wallet', $month_where, "SUM(CASE WHEN type = 'Credit' THEN amount ELSE 0 END) AS total_credit")->row();
 		$data['month_credit'] = $month_cq->total_credit;
 		$month_dq = $this->api_model->SelectField('wallet', $month_where, "SUM(CASE WHEN type = 'Debit' THEN amount ELSE 0 END) AS total_debit")->row();
@@ -88,7 +110,7 @@ class Dashboard extends CI_Controller {
 		$perticular_type = $this->api_model->GetData('wallet', "DISTINCT(perticular_type)", $ptypewhere, '', '', '', '');
 		// ========= perticular wise debit amount sum ===============	
 		foreach($perticular_type as $list){
-			$perticular_type_where = array('user_id'=> $user_id, 'perticular_type' => $list->perticular_type);
+			$perticular_type_where = array('user_id'=> $user_id, 'perticular_type' => $list->perticular_type, 'YEAR(date)' => date('Y'));
 			$perticular_type_q = $this->api_model->SelectField('wallet', $perticular_type_where, "SUM(CASE WHEN type = 'Debit' THEN amount ELSE 0 END) AS total_debit")->row();
 			$list->amount = $perticular_type_q->total_debit;
 			$list->rgba = rand(0, 180).", ".rand(0, 180).", ".rand(0, 180);
@@ -96,7 +118,7 @@ class Dashboard extends CI_Controller {
 		$data['perticular_type'] = $perticular_type;
 
 		// bar graph data
-		$month = array(date("Y-m", strtotime("-5 month")), date("Y-m-d", strtotime("-4 month")), date("Y-m-d", strtotime("-3 month")), date("Y-m-d", strtotime("-2 month")), date("Y-m-d", strtotime("-1 month")), date("Y-m-d"));
+		$month = array(date("Y-m", strtotime("-5 month")), date("Y-m", strtotime("-4 month")), date("Y-m", strtotime("-3 month")), date("Y-m", strtotime("-2 month")), date("Y-m", strtotime("-1 month")), date("Y-m"));
 		$bargraph = array();
 		$largeramount = 0;
 		for($i = 0; $i < 6; $i++){

@@ -8,14 +8,46 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <title>ASG</title>
-    <link rel="icon" type="image/x-icon" href="https://sb-admin-pro.startbootstrap.com/assets/img/favicon.png">
-    <link href="<?php echo base_url('assets/styles.css'); ?>" rel="stylesheet">
-    <script src="<?php echo base_url('assets/all.min.js.download'); ?>" crossorigin="anonymous"></script>
-    <script src="<?php echo base_url('assets/feather.min.js.download'); ?>" crossorigin="anonymous"></script>
+
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="ASG is an event and ledger management platform. Manage your birthdays, anniversaries, tasks, expenses, credit deposits, and analyze your financial data with ease. Sign up now for complete management!">
+
+    <!-- Meta Keywords for SEO -->
+    <meta name="keywords" content="ASG, event management, ledger management, birthday tracker, anniversary reminder, task manager, expense tracker, credit deposit, financial analysis, personal finance">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Meta Author Tag -->
+    <meta name="author" content="Aniket Golhar">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="ASG - Event & Ledger Management">
+    <meta property="og:description" content="Manage your events, finances, and more with ASG. Track birthdays, anniversaries, expenses, and tasks. Simplify your life with our easy-to-use platform.">
+    <meta property="og:image" content="https://asg.aniketgolhar.in/assets/asg-logo.png">
+    <meta property="og:url" content="https://asg.aniketgolhar.in">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ASG - Event & Ledger Management">
+    <meta name="twitter:description" content="Track events, finances, and tasks with ASG. Stay organized with our comprehensive platform for managing your personal and financial life.">
+    <meta name="twitter:image" content="https://asg.aniketgolhar.in/assets/asg-logo.png">
+    <meta name="twitter:url" content="https://asg.aniketgolhar.in">
+
+    <!-- Title of the page -->
+    <title>Login - ASG</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="<?= base_url('assets/asg-logo.png'); ?>">
+
+    <!-- Stylesheets -->
+    <link href="<?= base_url('assets/styles.css'); ?>" rel="stylesheet">
+
+    <!-- Scripts -->
+    <script src="<?= base_url('assets/all.min.js.download'); ?>" crossorigin="anonymous"></script>
+    <script src="<?= base_url('assets/feather.min.js.download'); ?>" crossorigin="anonymous"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Custom Fonts -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&display=swap');
         body{
@@ -23,6 +55,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         }
     </style>
 </head>
+
 <body class="bg-purple">
     <div id="layoutAuthentication">
         <div id="layoutAuthentication_content">
@@ -33,7 +66,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                             <!-- Basic login form-->
                             <div class="card shadow-lg border-0 rounded-lg mt-5">
                                 <div class="card-header justify-content-center">
-                                    <img src="<?php echo base_url('assets/ASG-logo.png'); ?>" style="width: auto; height: 40px;">
+                                    <img src="<?= base_url('assets/ASG-logo.png'); ?>" style="width: auto; height: 40px;">
                                 </div>
                                 <div class="card-body">
                                     <h3 class="fw-bold text-center">Login</h3>
@@ -66,7 +99,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                                     </form>
                                 </div>
                                 <div class="card-footer text-center">
-                                    <div class="small"><a href="<?php echo base_url('Welcome/SignIn');?>">Need an account? Sign up!</a></div>
+                                    <div class="small"><a href="<?= base_url('Welcome/SignIn');?>">Need an account? Sign up!</a></div>
                                 </div>
                             </div>
                         </div>
@@ -87,8 +120,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             </footer>
         </div>
     </div>
-    <script src="<?php echo base_url('assets/bootstrap.bundle.min.js.download'); ?>" crossorigin="anonymous"></script>
-    <script src="<?php echo base_url('assets/scripts.js.download'); ?>"></script>
+    <script src="<?= base_url('assets/bootstrap.bundle.min.js.download'); ?>" crossorigin="anonymous"></script>
+    <script src="<?= base_url('assets/scripts.js.download'); ?>"></script>
     
     <script>
         function showPassword() {
@@ -104,7 +137,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             e.preventDefault();
             $('#loginSubmitBtn').html('Login <div class="spinner-border text-yellow" role="status" style="width: 10px; height: 10px;"></div>');
             $.ajax({
-                url: '<?php echo base_url('ApiController/LoginUser')?>',
+                url: '<?= base_url('ApiController/LoginUser')?>',
                 method: 'post',
                 data: new FormData(this),
                 contentType: false,

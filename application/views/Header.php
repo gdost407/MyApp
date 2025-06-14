@@ -8,10 +8,37 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+
+    <!-- Meta Description for Expense Management Page -->
+    <meta name="description" content="Manage your expenses effortlessly with ASG. Track your events.">
+
+    <!-- Meta Keywords for SEO -->
+    <meta name="keywords" content="ASG expense management, personal finance, credit deposits, expense tracking, financial analysis, budget management, ledger management, expense reports, event tracking">
+    <meta name="robots" content="index, follow">
+
+    <!-- Meta Author Tag -->
+    <meta name="author" content="Aniket Golhar">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Expense Management - ASG">
+    <meta property="og:description" content="Track and analyze your expenses with ASG's advanced tools. Stay organized with detailed financial reports and insights.">
+    <meta property="og:image" content="https://asg.aniketgolhar.in/assets/asg-logo.png">
+    <meta property="og:url" content="https://asg.aniketgolhar.in/expense-management">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Expense Management - ASG">
+    <meta name="twitter:description" content="Track your expenses and manage your budget easily with ASG's expense management tools. Keep your finances in check with detailed insights.">
+    <meta name="twitter:image" content="https://asg.aniketgolhar.in/assets/asg-logo.png">
+    <meta name="twitter:url" content="https://asg.aniketgolhar.in/expense-management">
+
+    <!-- Title of the page -->
     <title>ASG</title>
-    <link rel="icon" type="image/x-icon" href="https://sb-admin-pro.startbootstrap.com/assets/img/favicon.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="<?= base_url('assets/asg-logo.png'); ?>">
+    
     <link href="<?php echo base_url('assets/styles.css'); ?>" rel="stylesheet">
     <script src="<?php echo base_url('assets/all.min.js.download'); ?>" crossorigin="anonymous"></script>
     <script src="<?php echo base_url('assets/feather.min.js.download'); ?>" crossorigin="anonymous"></script>
@@ -277,7 +304,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                                 <a class="nav-link" href="<?= base_url('Transaction/KarazHishob')?>">Karaz Hishob</a>
                             </nav>
                         </div>
-                        <a class="nav-link" href="<?= base_url('KitCat')?>">
+                        <a class="nav-link" href="<?= base_url('asg-app.apk')?>" download>
+                            <div class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-package"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
+                            Android App
+                        </a>
+                        <a class="nav-link" href="https://kitcat.aniketgolhar.in">
                             <div class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail">
@@ -288,7 +319,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                                 </svg></div>
                             KitCat
                         </a>
-                        <a class="nav-link" href="<?= base_url('Portfolio')?>">
+                        <a class="nav-link" href="https://aniketgolhar.in">
                             <div class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
                             About ASG
                         </a>

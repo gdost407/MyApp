@@ -9,6 +9,7 @@ class Transaction extends CI_Controller {
 
 	public function Monthly(){
 		$user_id 	= $this->session->userdata('user_data')->id;
+		$data['type'] = 'Monthly';
 		$data['year'] = $year = $this->input->get('year') ?: date('Y');
 		$data['month'] = $month = $this->input->get('month') ?: date('m');
 		$date = date("Y-m-d", strtotime($year.'-'.$month.'-01'));
@@ -26,6 +27,9 @@ class Transaction extends CI_Controller {
 			$bank_list[$i]->transation_list = $this->api_model->GetData('wallet', '', $cdwhere, '', $order, '', '');
 		}
 		$data['bank_list'] = $bank_list;
+		
+		$where = array('user_id'=>$user_id, 'MONTH(`date`)'=>date('m', strtotime($date)), 'YEAR(`date`)'=>date('Y', strtotime($date)), 'perticular_type !=' => 'Bank');
+		$data['total_expense'] = $this->api_model->SelectField('wallet', $where, "SUM(CASE WHEN type = 'Credit' THEN amount ELSE 0 END) AS total_credit, SUM(CASE WHEN type = 'Debit' THEN amount ELSE 0 END) AS total_debit")->row();
 
 		// ========== karaz user name ===============
 		$karazwhere = array('karaz_user !=' => '', 'user_id'=> $user_id);
@@ -52,6 +56,7 @@ class Transaction extends CI_Controller {
 
 	public function Annualy(){
 		$user_id 	= $this->session->userdata('user_data')->id;
+		$data['type'] = 'Annualy';
 		$data['year'] = $year = $this->input->get('year') ?: date('Y');
 		$data['month'] = $month = $this->input->get('month') ?: date('m');
 		$date = date("Y-m-d", strtotime($year.'-'.$month.'-01'));
@@ -69,6 +74,9 @@ class Transaction extends CI_Controller {
 			$bank_list[$i]->transation_list = $this->api_model->GetData('wallet', '', $cdwhere, '', $order, '', '');
 		}
 		$data['bank_list'] = $bank_list;
+		
+		$where = array('user_id'=>$user_id, 'YEAR(`date`)'=>date('Y', strtotime($date)), 'perticular_type !=' => 'Bank');
+		$data['total_expense'] = $this->api_model->SelectField('wallet', $where, "SUM(CASE WHEN type = 'Credit' THEN amount ELSE 0 END) AS total_credit, SUM(CASE WHEN type = 'Debit' THEN amount ELSE 0 END) AS total_debit")->row();
 
 		// ========== karaz user name ===============
 		$karazwhere = array('karaz_user !=' => '', 'user_id'=> $user_id);

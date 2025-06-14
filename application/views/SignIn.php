@@ -8,14 +8,46 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <title>ASG</title>
-    <link rel="icon" type="image/x-icon" href="https://sb-admin-pro.startbootstrap.com/assets/img/favicon.png">
-    <link href="<?php echo base_url('assets/styles.css'); ?>" rel="stylesheet">
-    <script src="<?php echo base_url('assets/all.min.js.download'); ?>" crossorigin="anonymous"></script>
-    <script src="<?php echo base_url('assets/feather.min.js.download'); ?>" crossorigin="anonymous"></script>
+
+    <!-- Meta Description for Signup Page -->
+    <meta name="description" content="Sign up for ASG, the ultimate event and ledger management platform. Track birthdays, anniversaries, tasks, expenses, and more. Create an account now and organize your life with ease.">
+
+    <!-- Meta Keywords for SEO -->
+    <meta name="keywords" content="ASG signup, event management, ledger management, sign up for ASG, personal finance, expense tracking, task manager, birthday tracker, anniversary reminders">
+    <meta name="robots" content="index, follow">
+
+    <!-- Meta Author Tag -->
+    <meta name="author" content="Aniket Golhar">
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Sign Up for ASG - Event & Ledger Management">
+    <meta property="og:description" content="Join ASG today and manage your events, finances, and tasks effortlessly. Sign up now and start organizing your life.">
+    <meta property="og:image" content="https://asg.aniketgolhar.in/assets/asg-logo.png">
+    <meta property="og:url" content="https://asg.aniketgolhar.in/signup">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sign Up for ASG - Event & Ledger Management">
+    <meta name="twitter:description" content="Create an account on ASG and manage your personal events, finances, and tasks all in one place.">
+    <meta name="twitter:image" content="https://asg.aniketgolhar.in/assets/asg-logo.png">
+    <meta name="twitter:url" content="https://asg.aniketgolhar.in/signup">
+
+    <!-- Title of the page -->
+    <title>Sign Up - ASG</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="<?= base_url('assets/asg-logo.png'); ?>">
+
+    <!-- Stylesheets -->
+    <link href="<?= base_url('assets/styles.css'); ?>" rel="stylesheet">
+
+    <!-- Scripts -->
+    <script src="<?= base_url('assets/all.min.js.download'); ?>" crossorigin="anonymous"></script>
+    <script src="<?= base_url('assets/feather.min.js.download'); ?>" crossorigin="anonymous"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Custom Fonts -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&display=swap');
         body{
@@ -23,6 +55,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         }
     </style>
 </head>
+
 <body class="bg-purple">
     <div id="layoutAuthentication">
         <div id="layoutAuthentication_content">
