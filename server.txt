@@ -1,1 +1,0 @@
-$conn = mysqli_connect("localhost", "id21906452_aniketg4_myapp", "Mkopl@14785", "id21906452_aniketg4_myapp");
