@@ -13,6 +13,42 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build production assets
+        env:
+          ASSET_URL: /ASG
+        run: |
+          npm ci
+          npm run build
+          test -s public/build/manifest.json
+
+      - name: Prepare Hostinger document root
+        run: |
+          cp -a public/. ./
+          sed -i "s|__DIR__\.'/\.\./|__DIR__.'/|g" index.php
+
+          # The Laravel application also lives here. Serve only public files
+          # directly and send every other request through the front controller.
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('.htaccess')
+          rules = path.read_text()
+          start = rules.index('    # Send Requests To Front Controller')
+          rules = rules[:start] + r'''    RewriteRule ^index\.php$ - [L]
+              RewriteCond %{REQUEST_FILENAME} -f
+              RewriteRule ^(?:build/|icons/|asg-logo\.png$|favicon\.ico$|manifest\.webmanifest$|offline\.html$|robots\.txt$|service-worker\.js$) - [L]
+              RewriteRule ^ index.php [L]
+          </IfModule>
+          '''
+          path.write_text(rules)
+          PY
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -20,6 +56,13 @@ jobs:
           username: ${{ secrets.HOST_FTP_USERNAME }}
           password: ${{ secrets.HOST_FTP_PASSWORD }}
           server-dir: /domains/aniketgolhar.in/public_html/ASG/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/vendor/**
+            **/.env*
+            public/hot
 
       - name: Run Laravel Commands
         uses: appleboy/ssh-action@v1.2.2
@@ -29,16 +72,16 @@ jobs:
           password: ${{ secrets.HOST_SSH_PASSWORD }}
           port: ${{ secrets.HOST_SSH_PORT }}
           script: |
+            set -e
             cd domains/aniketgolhar.in/public_html/ASG
+            test -s public/build/manifest.json
+            test -s build/manifest.json
             composer install --no-dev --prefer-dist --optimize-autoloader
-            php artisan down --render="errors::503" || true
+            php artisan down
+            trap 'php artisan up' EXIT
             php artisan migrate --force
-            # php artisan db:seed
             php artisan optimize:clear
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
             php artisan storage:link || true
-            rm -rf build
-            cp -r public/build .
-            php artisan up
