@@ -885,10 +885,41 @@ const upcoming = computed(() => {
                         <p v-if="!ledgerGroups.length" class="card panel muted">No transactions match this view.</p>
                         <section v-for="[name, entries] in ledgerGroups" :key="name" class="card panel">
                             <div class="section-header"><h2>{{ name }}</h2><strong>{{ format(balance(entries) * (tab === 'Karaz Hishob' ? -1 : 1)) }}</strong></div>
-                            <div class="table-responsive mt-3"><table class="table table-bordered table-hover mb-0">
-                                <thead><tr><th>Date</th><th v-if="isTransactionReport || isLoanReport">Bank</th><th>Description</th><th>Particular</th><th v-if="isTransactionReport || isLoanReport">Type</th><th>Amount</th><th>Actions</th></tr></thead>
-                                <tbody><tr v-for="row in entries" :key="row.id"><td>{{ row.date }}</td><td v-if="isTransactionReport || isLoanReport">{{ row.bank }}</td><td>{{ row.perticular }}</td><td>{{ row.perticular_type }}</td><td v-if="isTransactionReport || isLoanReport">{{ row.type }}</td><td :class="row.type === 'Credit' ? 'text-success' : 'text-danger'">{{ row.type === 'Credit' ? '+' : '−' }}{{ format(row.amount) }}</td><td><div class="actions"><button type="button" class="btn btn-sm btn-outline-purple" @click="openEditor('transactions', row)">Edit</button><button type="button" class="btn btn-sm btn-outline-purple" @click="remove('transactions', row)">Delete</button></div></td></tr></tbody>
-                            </table></div>
+                            <div class="table-responsive mt-3">
+                                <table class="table table-bordered table-striped table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="text-nowrap">Date</th>
+                                            <th v-if="isTransactionReport || isLoanReport" scope="col" class="text-nowrap">Bank</th>
+                                            <th scope="col">Description</th>
+                                            <th scope="col">Particular</th>
+                                            <th v-if="isTransactionReport || isLoanReport" scope="col">Type</th>
+                                            <th scope="col" class="text-nowrap">Amount</th>
+                                            <th scope="col" class="text-nowrap">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="row in entries" :key="row.id">
+                                            <td class="text-nowrap">{{ row.date }}</td>
+                                            <td v-if="isTransactionReport || isLoanReport" class="text-nowrap">{{ row.bank }}</td>
+                                            <td>{{ row.perticular }}</td>
+                                            <td>{{ row.perticular_type }}</td>
+                                            <td v-if="isTransactionReport || isLoanReport">{{ row.type }}</td>
+                                            <td class="text-nowrap" :class="row.type === 'Credit' ? 'text-success' : 'text-danger'">{{ row.type === 'Credit' ? '+' : '−' }}{{ format(row.amount) }}</td>
+                                            <td class="text-nowrap">
+                                                <div class="d-inline-flex gap-2">
+                                                    <button type="button" class="btn btn-sm btn-outline-purple" aria-label="Edit transaction" title="Edit transaction" @click="openEditor('transactions', row)">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5M3 21l5-1L21 7a2.1 2.1 0 0 0-4-4L4 16l-1 5Z"/></svg>
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-outline-purple" aria-label="Delete transaction" title="Delete transaction" @click="remove('transactions', row)">
+                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/></svg>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </section>
                     </template>
                     </div>
