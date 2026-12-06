@@ -29,12 +29,8 @@ jobs:
           password: ${{ secrets.HOST_SSH_PASSWORD }}
           port: ${{ secrets.HOST_SSH_PORT }}
           script: |
-            set -e
-
             cd domains/aniketgolhar.in/public_html/ASG
-
             composer install --no-dev --prefer-dist --optimize-autoloader
-
             php artisan config:clear
             php artisan down --render="errors::503" || true
             php artisan migrate --force
