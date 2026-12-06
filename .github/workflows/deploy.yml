@@ -29,8 +29,12 @@ jobs:
           password: ${{ secrets.HOST_SSH_PASSWORD }}
           port: ${{ secrets.HOST_SSH_PORT }}
           script: |
+            set -e
+
             cd domains/aniketgolhar.in/public_html/ASG
+
             composer install --no-dev --prefer-dist --optimize-autoloader
+
             php artisan config:clear
             php artisan down --render="errors::503" || true
             php artisan migrate --force
@@ -40,6 +44,20 @@ jobs:
             php artisan route:cache
             php artisan view:cache
             php artisan storage:link || true
-            rm -rf build
-            cp -r public/build .
+
+            # Verify public assets exist
+            test -d public/build
+            test -d public/icons
+            test -f public/manifest.webmanifest
+            test -f public/service-worker.js
+
+            # Remove old asset folders
+            rm -rf build icons
+
+            # Copy public folders
+            cp -r public/build public/icons .
+
+            # Copy public files
+            cp -f public/manifest.webmanifest public/service-worker.js .
+
             php artisan up

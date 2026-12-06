@@ -22,11 +22,13 @@ class WorkspaceController extends Controller
         }
 
         if (strlen($user->password) === 32) {
+            $password = Hash::make($data['password']);
             User::whereKey($user->id)->where('password', $user->password)
-                ->update(['password' => Hash::make($data['password']), 'spass' => null]);
+                ->update(['password' => $password, 'spass' => null]);
+            $user->password = $password;
         }
 
-        Auth::login($user);
+        Auth::login($user, remember: true);
         $request->session()->regenerate();
 
         return response()->noContent();
@@ -40,7 +42,7 @@ class WorkspaceController extends Controller
             'password' => 'required|string|min:8|max:72|confirmed',
         ]);
         $data['password'] = Hash::make($data['password']);
-        Auth::login(User::forceCreate($data + ['dob' => today()->toDateString(), 'created' => now()]));
+        Auth::login(User::forceCreate($data + ['dob' => today()->toDateString(), 'created' => now()]), remember: true);
         $request->session()->regenerate();
 
         return response()->noContent();

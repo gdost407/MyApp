@@ -10,7 +10,7 @@ class User extends Authenticatable
 
     public $timestamps = false;
 
-    protected $hidden = ['password', 'spass'];
+    protected $hidden = ['password', 'spass', 'remember_token'];
 
     public function matchesPassword(string $password): bool
     {

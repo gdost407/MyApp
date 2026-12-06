@@ -4,12 +4,39 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class WorkspaceTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_remember_cookie_restores_legacy_login_until_logout(): void
+    {
+        $user = User::forceCreate([
+            'email' => 'remember@example.test', 'dob' => '1990-01-01',
+            'password' => md5('legacy-password'),
+        ]);
+        $cookieName = Auth::guard()->getRecallerName();
+        $login = $this->postJson('/workspace/login', [
+            'email' => $user->email, 'password' => 'legacy-password',
+        ])->assertNoContent()->assertCookie($cookieName);
+        $cookie = $login->getCookie($cookieName, decrypt: false);
+        $this->assertGreaterThan(time(), $cookie->getExpiresTime());
+        $this->assertTrue($cookie->isHttpOnly());
+
+        $this->app['session']->flush();
+        Auth::forgetGuards();
+        $this->withUnencryptedCookie($cookieName, $cookie->getValue())->withCredentials()
+            ->getJson('/workspace/data')->assertOk()->assertJsonPath('user.email', $user->email);
+        $this->assertTrue(Auth::viaRemember());
+
+        $this->postJson('/workspace/logout')->assertNoContent()->assertCookieExpired($cookieName);
+        $this->app['session']->flush();
+        Auth::forgetGuards();
+        $this->getJson('/workspace/data')->assertUnauthorized();
+    }
 
     public function test_legacy_login_upgrades_credentials_and_scopes_workspace(): void
     {

@@ -1,5 +1,5 @@
 const cachePrefix = 'asg-offline:' + self.registration.scope + ':'
-const cacheName = cachePrefix + 'v1'
+const cacheName = cachePrefix + 'v2'
 const offlinePage = new URL('offline.html', self.registration.scope).href
 
 self.addEventListener('install', event => {
@@ -33,7 +33,7 @@ self.addEventListener('push', event => {
     if (!event.data) return
     const { title, body, tag } = event.data.json()
     event.waitUntil(self.registration.showNotification(title, {
-        body, tag, icon: new URL('icons/asg-192.png', self.registration.scope).href,
+        body, tag, icon: new URL('icons/asg-192-v3.png', self.registration.scope).href,
     }))
 })
 
