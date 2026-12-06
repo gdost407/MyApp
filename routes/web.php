@@ -20,7 +20,7 @@ Route::get('ci3-assets/{file}', function (string $file) {
 
     abort_unless(isset($assets[$file]), 404);
 
-    return response()->file(base_path('../assets/'.$file), ['Content-Type' => $assets[$file]]);
+    return response()->file(resource_path('ci3-assets/'.$file), ['Content-Type' => $assets[$file]]);
 })->name('ci3.asset');
 
 Route::prefix('workspace')->controller(Workspace::class)->group(function () {
